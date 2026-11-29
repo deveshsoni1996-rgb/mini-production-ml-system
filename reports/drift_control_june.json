@@ -1,0 +1,140 @@
+{
+  "features": [
+    {
+      "feature": "amount",
+      "type": "numeric",
+      "psi": 0.0002,
+      "status": "STABLE",
+      "ks_stat": 0.0112,
+      "ks_pvalue": 0.6314290708729392,
+      "ks_shift": false
+    },
+    {
+      "feature": "distance_from_home_km",
+      "type": "numeric",
+      "psi": 0.0002,
+      "status": "STABLE",
+      "ks_stat": 0.0182,
+      "ks_pvalue": 0.11082670880383472,
+      "ks_shift": false
+    },
+    {
+      "feature": "account_age_days",
+      "type": "numeric",
+      "psi": 0.0167,
+      "status": "STABLE",
+      "ks_stat": 0.0429,
+      "ks_pvalue": 1.643379703489188e-07,
+      "ks_shift": false
+    },
+    {
+      "feature": "cust_txn_count_1h",
+      "type": "numeric",
+      "psi": 0.0,
+      "status": "STABLE",
+      "ks_stat": 0.003,
+      "ks_pvalue": 0.999999999999104,
+      "ks_shift": false
+    },
+    {
+      "feature": "cust_txn_count_24h",
+      "type": "numeric",
+      "psi": 0.0,
+      "status": "STABLE",
+      "ks_stat": 0.0015,
+      "ks_pvalue": 1.0,
+      "ks_shift": false
+    },
+    {
+      "feature": "cust_avg_amount_30d",
+      "type": "numeric",
+      "psi": 0.0381,
+      "status": "STABLE",
+      "ks_stat": 0.0207,
+      "ks_pvalue": 0.05072565807485474,
+      "ks_shift": false
+    },
+    {
+      "feature": "secs_since_last_txn",
+      "type": "numeric",
+      "psi": 0.0986,
+      "status": "STABLE",
+      "ks_stat": 0.0236,
+      "ks_pvalue": 0.016522688256155195,
+      "ks_shift": false
+    },
+    {
+      "feature": "merchant_category",
+      "type": "categorical",
+      "psi": 0.0003,
+      "status": "STABLE",
+      "unseen_share": 0.0
+    },
+    {
+      "feature": "channel",
+      "type": "categorical",
+      "psi": 0.0002,
+      "status": "STABLE",
+      "unseen_share": 0.0
+    },
+    {
+      "feature": "device_type",
+      "type": "categorical",
+      "psi": 0.0001,
+      "status": "STABLE",
+      "unseen_share": 0.0
+    },
+    {
+      "feature": "country",
+      "type": "categorical",
+      "psi": 0.0009,
+      "status": "STABLE",
+      "unseen_share": 0.0
+    },
+    {
+      "feature": "home_country",
+      "type": "categorical",
+      "psi": 0.0003,
+      "status": "STABLE",
+      "unseen_share": 0.0
+    },
+    {
+      "feature": "card_present",
+      "type": "categorical",
+      "psi": 0.0,
+      "status": "STABLE",
+      "unseen_share": 0.0
+    },
+    {
+      "feature": "is_new_device",
+      "type": "categorical",
+      "psi": 0.0001,
+      "status": "STABLE",
+      "unseen_share": 0.0
+    }
+  ],
+  "score": {
+    "psi": 0.0004,
+    "status": "STABLE",
+    "ref_mean": 0.005488860626514414,
+    "new_mean": 0.006191742282150199
+  },
+  "summary": {
+    "n_features": 14,
+    "n_alert": 0,
+    "n_warn": 0,
+    "retrain_recommended": false
+  },
+  "performance": {
+    "pr_auc": 0.8914,
+    "deployed_test_pr_auc": 0.8914,
+    "relative": 1.0,
+    "status": "STABLE"
+  },
+  "window": {
+    "name": "control_june",
+    "rows": 37766,
+    "start": "2026-06-01 00:00:55",
+    "end": "2026-06-30 23:59:51"
+  }
+}

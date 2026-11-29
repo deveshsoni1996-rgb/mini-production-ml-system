@@ -1,0 +1,157 @@
+{
+  "environment": {
+    "python": "3.13.18",
+    "cpu_count": 2,
+    "machine": "x86_64",
+    "server": "uvicorn, 1 worker",
+    "note": "client and server share the same host"
+  },
+  "A_sequential": {
+    "client_ms": {
+      "p50": 13.934,
+      "p90": 17.69,
+      "p95": 18.691,
+      "p99": 20.335,
+      "mean": 14.611,
+      "max": 39.053,
+      "n": 1000
+    },
+    "server_ms": {
+      "p50": 12.421,
+      "p90": 16.049,
+      "p95": 16.897,
+      "p99": 18.073,
+      "mean": 13.073,
+      "max": 20.874,
+      "n": 1000
+    },
+    "errors": 0,
+    "throughput_rps": 68.4
+  },
+  "B_concurrent": [
+    {
+      "concurrency": 4,
+      "requests": 2000,
+      "throughput_rps": 52.1,
+      "error_rate": 0.0,
+      "latency_ms": {
+        "p50": 75.567,
+        "p90": 99.804,
+        "p95": 108.488,
+        "p99": 126.913,
+        "mean": 76.656,
+        "max": 197.669,
+        "n": 2000
+      }
+    },
+    {
+      "concurrency": 16,
+      "requests": 2000,
+      "throughput_rps": 41.8,
+      "error_rate": 0.0,
+      "latency_ms": {
+        "p50": 378.327,
+        "p90": 469.783,
+        "p95": 503.974,
+        "p99": 553.701,
+        "mean": 382.007,
+        "max": 682.96,
+        "n": 2000
+      }
+    }
+  ],
+  "C_rest_batch_100": {
+    "latency_ms": {
+      "p50": 17.534,
+      "p90": 21.439,
+      "p95": 22.762,
+      "p99": 26.453,
+      "mean": 19.248,
+      "max": 129.019,
+      "n": 100
+    },
+    "records_per_sec": 5195.3
+  },
+  "D_fallback_sequential": {
+    "client_ms": {
+      "p50": 4.964,
+      "p90": 6.059,
+      "p95": 6.335,
+      "p99": 8.31,
+      "mean": 5.179,
+      "max": 10.608,
+      "n": 500
+    },
+    "server_ms": {
+      "p50": 3.765,
+      "p90": 4.711,
+      "p95": 4.947,
+      "p99": 6.953,
+      "mean": 3.966,
+      "max": 9.363,
+      "n": 500
+    },
+    "errors": 0
+  },
+  "E_component_breakdown": {
+    "pydantic_validation_ms": {
+      "p50": 0.037,
+      "p90": 0.049,
+      "p95": 0.06,
+      "p99": 0.079,
+      "mean": 0.04,
+      "max": 0.302,
+      "n": 1000
+    },
+    "preprocessing_ms": {
+      "p50": 9.548,
+      "p90": 11.665,
+      "p95": 12.216,
+      "p99": 14.669,
+      "mean": 10.014,
+      "max": 82.722,
+      "n": 1000
+    },
+    "lightgbm_predict_ms": {
+      "p50": 0.675,
+      "p90": 0.836,
+      "p95": 0.882,
+      "p99": 1.108,
+      "mean": 0.703,
+      "max": 2.292,
+      "n": 1000
+    }
+  },
+  "F_batch_throughput": [
+    {
+      "batch_size": 1,
+      "median_sec": 0.00908,
+      "records_per_sec": 110.1
+    },
+    {
+      "batch_size": 10,
+      "median_sec": 0.00954,
+      "records_per_sec": 1048.2
+    },
+    {
+      "batch_size": 100,
+      "median_sec": 0.01049,
+      "records_per_sec": 9535.1
+    },
+    {
+      "batch_size": 1000,
+      "median_sec": 0.0174,
+      "records_per_sec": 57486.7
+    },
+    {
+      "batch_size": 10000,
+      "median_sec": 0.09295,
+      "records_per_sec": 107584.5
+    },
+    {
+      "batch_size": 100000,
+      "median_sec": 0.75928,
+      "records_per_sec": 131703.3
+    }
+  ]
+}

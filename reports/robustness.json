@@ -1,0 +1,134 @@
+[
+  {
+    "case": "Valid low-risk transaction",
+    "http_status": 200,
+    "outcome": "ALLOW p=0.000 via model",
+    "detail": "-"
+  },
+  {
+    "case": "Valid high-risk transaction",
+    "http_status": 200,
+    "outcome": "BLOCK p=0.999 via model",
+    "detail": "-"
+  },
+  {
+    "case": "Low-risk txn, unseen category (crypto_exchange)",
+    "http_status": 200,
+    "outcome": "ALLOW p=0.000 via model",
+    "detail": "unseen_category:merchant_category=crypto_exchange (mapped to 'infrequent' bucket)"
+  },
+  {
+    "case": "Low-risk txn, all feature-store fields missing",
+    "http_status": 200,
+    "outcome": "ALLOW p=0.000 via model",
+    "detail": "missing:distance_from_home_km (imputed with training median); missing:account_age_days (imputed with training median); missing:cust_txn_count_1h (imputed with t"
+  },
+  {
+    "case": "Missing optional feature-store fields",
+    "http_status": 200,
+    "outcome": "BLOCK p=0.881 via model",
+    "detail": "missing:distance_from_home_km (imputed with training median); missing:account_age_days (imputed with training median); missing:cust_txn_count_1h (imputed with t"
+  },
+  {
+    "case": "Explicit nulls for numeric features",
+    "http_status": 200,
+    "outcome": "BLOCK p=0.999 via model",
+    "detail": "missing:distance_from_home_km (imputed with training median); missing:cust_avg_amount_30d (imputed with training median)"
+  },
+  {
+    "case": "Unseen merchant category (crypto_exchange)",
+    "http_status": 200,
+    "outcome": "BLOCK p=0.999 via model",
+    "detail": "unseen_category:merchant_category=crypto_exchange (mapped to 'infrequent' bucket)"
+  },
+  {
+    "case": "Unseen country code (ZZ)",
+    "http_status": 200,
+    "outcome": "BLOCK p=0.999 via model",
+    "detail": "unseen_category:country=ZZ (mapped to 'infrequent' bucket)"
+  },
+  {
+    "case": "Extreme but legal amount (INR 99 lakh)",
+    "http_status": 200,
+    "outcome": "BLOCK p=0.999 via model",
+    "detail": "out_of_range:amount=9.9e+06 > training max 316401 (extrapolated)"
+  },
+  {
+    "case": "Amount above hard cap (INR 5e9)",
+    "http_status": 422,
+    "outcome": "validation_error",
+    "detail": "amount: Input should be less than or equal to 10000000"
+  },
+  {
+    "case": "Negative amount",
+    "http_status": 422,
+    "outcome": "validation_error",
+    "detail": "amount: Input should be greater than 0"
+  },
+  {
+    "case": "Wrong type (amount='abc')",
+    "http_status": 422,
+    "outcome": "validation_error",
+    "detail": "amount: Input should be a valid number, unable to parse string as a number"
+  },
+  {
+    "case": "Invalid enum (channel='telepathy')",
+    "http_status": 422,
+    "outcome": "validation_error",
+    "detail": "channel: Input should be 'pos', 'contactless', 'online' or 'atm'"
+  },
+  {
+    "case": "Lower-case / malformed country ('india')",
+    "http_status": 422,
+    "outcome": "validation_error",
+    "detail": "country: String should match pattern '^[A-Z]{2}$'"
+  },
+  {
+    "case": "Unknown extra field (typo 'amout')",
+    "http_status": 422,
+    "outcome": "validation_error",
+    "detail": "amout: Extra inputs are not permitted"
+  },
+  {
+    "case": "Missing required field (timestamp)",
+    "http_status": 422,
+    "outcome": "validation_error",
+    "detail": "timestamp: Field required"
+  },
+  {
+    "case": "Inconsistent counts (1h > 24h)",
+    "http_status": 422,
+    "outcome": "validation_error",
+    "detail": "body: Value error, cust_txn_count_1h cannot exceed cust_txn_count_24h"
+  },
+  {
+    "case": "Malformed JSON body",
+    "http_status": 422,
+    "outcome": "validation_error",
+    "detail": "1: JSON decode error"
+  },
+  {
+    "case": "Empty batch",
+    "http_status": 422,
+    "outcome": "validation_error",
+    "detail": "transactions: List should have at least 1 item after validation, not 0"
+  },
+  {
+    "case": "Oversized batch (1001 records)",
+    "http_status": 413,
+    "outcome": "payload_too_large",
+    "detail": "batch has 1001 records; max 1000 - use serving/predict_batch.py"
+  },
+  {
+    "case": "Model raises at scoring time (simulated)",
+    "http_status": 200,
+    "outcome": "REVIEW p=1.000 via fallback_rule",
+    "detail": "after 5 failures circuit_state=open, /health status=degraded"
+  },
+  {
+    "case": "Artifacts missing at startup",
+    "http_status": 200,
+    "outcome": "REVIEW via fallback_rule",
+    "detail": "service starts in degraded mode; /health=degraded, model_loaded=False"
+  }
+]

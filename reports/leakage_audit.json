@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "check": "Temporal ordering train < val < test",
+      "status": "PASS",
+      "evidence": "train max 2026-04-30 23:58:19 | val 2026-05-01 00:04:43..2026-05-31 23:58:04 | test min 2026-06-01 00:00:55"
+    },
+    {
+      "check": "No transaction_id shared across partitions",
+      "status": "PASS",
+      "evidence": "overlap=0"
+    },
+    {
+      "check": "Post-event / label columns excluded from model inputs",
+      "status": "PASS",
+      "evidence": "allow-list has 15 fields; banned present: none"
+    },
+    {
+      "check": "Univariate AUC screen: no input column with AUC > 0.90",
+      "status": "PASS",
+      "evidence": "flagged (all excluded as post-event): {'chargeback_received': 0.9596, 'review_outcome': 0.9044}"
+    },
+    {
+      "check": "Velocity features use only strictly-earlier transactions (brute-force recompute)",
+      "status": "PASS",
+      "evidence": "400 random rows recomputed, mismatches=0"
+    },
+    {
+      "check": "Imputer medians equal TRAIN medians (and differ from full-data medians)",
+      "status": "PASS",
+      "evidence": "match_train=True, differs_from_full=True"
+    },
+    {
+      "check": "One-hot vocabulary learned from TRAIN categories only",
+      "status": "PASS",
+      "evidence": "vocab sizes=[10, 4, 4, 9]"
+    },
+    {
+      "check": "Winsorizer bounds learned from TRAIN quantiles",
+      "status": "PASS",
+      "evidence": "log_amount upper bound=11.574"
+    }
+  ],
+  "univariate_auc": {
+    "amount": 0.5321,
+    "merchant_category": 0.8021,
+    "channel": 0.6782,
+    "device_type": 0.6782,
+    "country": 0.7653,
+    "home_country": 0.5197,
+    "distance_from_home_km": 0.8261,
+    "is_new_device": 0.7655,
+    "account_age_days": 0.5757,
+    "card_present": 0.6733,
+    "chargeback_received": 0.9596,
+    "review_outcome": 0.9044,
+    "cust_txn_count_1h": 0.8012,
+    "cust_txn_count_24h": 0.7619,
+    "cust_avg_amount_30d": 0.5121,
+    "secs_since_last_txn": 0.7709
+  }
+}

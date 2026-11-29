@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Architecture</title>
+<style>
+  :root{--ink:#191919;--ink2:#5f6368;--line:#c9ced6;--blue:#257de0;--orange:#f47230;--aqua:#00b894;--violet:#6a4ce2}
+  body{margin:0;font-family:"Inter","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+  .arch{width:1120px;padding:14px 16px;box-sizing:border-box}
+  .lane{border-radius:10px;padding:10px 12px 12px;margin:0;position:relative}
+  .lane h4{margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+  .lane.off{background:#f3f7fd;border:1px solid #d3e1f5}.lane.off h4{color:var(--blue)}
+  .lane.art{background:#effaf6;border:1px solid #bfe9db}.lane.art h4{color:#008a6b}
+  .lane.on{background:#f3f7fd;border:1px solid #d3e1f5}.lane.on h4{color:var(--blue)}
+  .lane.mon{background:#f5f3fd;border:1px solid #dcd5f7}.lane.mon h4{color:var(--violet)}
+  .row{display:flex;align-items:stretch;gap:0}
+  .box{flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:11.5px;line-height:1.3;text-align:center;display:flex;flex-direction:column;justify-content:center}
+  .box b{font-size:12px;display:block;margin-bottom:2px}
+  .box small{color:var(--ink2);font-size:10.5px}
+  .box.warn{border-color:#f6b48c;background:#fff6f0}
+  .box.key{border-color:#8fbaf0;background:#f7fbff}
+  .ar{flex:0 0 22px;display:flex;align-items:center;justify-content:center;color:#8a9099;font-size:15px}
+  .vgap{display:flex;justify-content:space-around;height:30px;align-items:center;font-size:10.5px;color:var(--ink2)}
+  .vgap span{display:flex;align-items:center;gap:5px}
+  .vgap span::before{content:"";width:1.5px;height:22px;background:#8a9099;display:inline-block}
+  .split{display:flex;flex-direction:column;gap:6px;flex:1.1}
+  .split .box{flex:1}
+  .mono{font-family:"JetBrains Mono",Consolas,monospace;font-size:10.5px}
+</style></head>
+<body><div class="arch">
+
+<div class="lane off"><h4>Offline · training pipeline · src/</h4>
+ <div class="row">
+  <div class="box"><b>Raw transactions</b><small>generate_data.py<br>217k txns · 0.57% fraud</small></div><div class="ar">→</div>
+  <div class="box"><b>Point-in-time features</b><small>closed='left' windows<br>data_pipeline.py</small></div><div class="ar">→</div>
+  <div class="box"><b>Temporal split</b><small>train Jan–Apr · val May<br>test Jun (used once)</small></div><div class="ar">→</div>
+  <div class="box warn"><b>Leakage audit</b><small>8 automated checks<br>abort on any FAIL</small></div><div class="ar">→</div>
+  <div class="box"><b>Fit preprocessor</b><small>impute · winsorize · one-hot<br>on TRAIN only</small></div><div class="ar">→</div>
+  <div class="box key"><b>Baselines + LightGBM</b><small>cost-optimal threshold on val<br>train.py · evaluate.py</small></div>
+ </div></div>
+
+<div class="vgap"><span>export versioned artifacts</span></div>
+
+<div class="lane art"><h4>Artifact store · artifacts/</h4>
+ <div class="row">
+  <div class="box"><b class="mono">preprocessor.joblib</b><small>fitted pipeline</small></div><div class="ar"></div>
+  <div class="box"><b class="mono">model.joblib</b><small>LightGBM</small></div><div class="ar"></div>
+  <div class="box"><b class="mono">metadata.json</b><small>version · thresholds · contract · SHA-256</small></div><div class="ar"></div>
+  <div class="box"><b class="mono">reference_profile.json</b><small>training distributions for PSI/KS</small></div>
+ </div></div>
+
+<div class="vgap"><span>verify SHA-256 + load once at startup</span><span>batch CLI loads the same artifacts</span></div>
+
+<div class="lane on"><h4>Online / batch serving · serving/</h4>
+ <div class="row">
+  <div class="box"><b>Payment switch</b><small>client · JSON over HTTP</small></div><div class="ar">→</div>
+  <div class="box"><b>FastAPI</b><small class="mono">/predict  /predict/batch<br>/health  /metrics</small></div><div class="ar">→</div>
+  <div class="box"><b>Pydantic contract</b><small>422 / 413 structured errors</small></div><div class="ar">→</div>
+  <div class="box warn"><b>Circuit breaker</b><small>5 failures → open 30 s</small></div><div class="ar">→</div>
+  <div class="split">
+    <div class="box key"><b>FraudScorer</b><small>closed: model path · p50 12.8 ms</small></div>
+    <div class="box warn"><b>Heuristic fallback</b><small>open: ALLOW / REVIEW only</small></div>
+  </div><div class="ar">→</div>
+  <div class="box"><b>Decision</b><small>ALLOW · REVIEW · BLOCK<br>+ warnings, version</small></div>
+ </div>
+ <div class="row" style="margin-top:8px">
+  <div class="box"><b>predict_batch.py</b><small>CSV/Parquet in · row-level validation · rejects file · chunked vectorized scoring · ~140k records/s</small></div>
+ </div></div>
+
+<div class="vgap"><span>every prediction logged (JSONL)</span><span>labels arrive 30–45 days later</span></div>
+
+<div class="lane mon"><h4>Monitoring & retraining · monitoring/</h4>
+ <div class="row">
+  <div class="box"><b>System metrics</b><small>p50/p95/p99 · error rate<br>fallback rate · circuit state</small></div><div class="ar">→</div>
+  <div class="box"><b>Data drift</b><small>PSI per feature · KS test<br>unseen-category share</small></div><div class="ar">→</div>
+  <div class="box"><b>Prediction drift</b><small>score PSI · flag rate</small></div><div class="ar">→</div>
+  <div class="box"><b>Concept drift</b><small>weekly PR-AUC on matured labels<br>trigger &lt; 80% of test PR-AUC</small></div><div class="ar">→</div>
+  <div class="box key"><b>Champion / challenger</b><small>promote if ΔPR-AUC ≥ 0.02<br>and cost not higher ↺ retrain</small></div>
+ </div></div>
+
+</div></body></html>

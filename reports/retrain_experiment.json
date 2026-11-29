@@ -1,0 +1,132 @@
+{
+  "weekly_champion_pr_auc": [
+    {
+      "week": "2026-06-01",
+      "pr_auc": 0.9506643409008941,
+      "n_fraud": 55
+    },
+    {
+      "week": "2026-06-08",
+      "pr_auc": 0.893587597010558,
+      "n_fraud": 69
+    },
+    {
+      "week": "2026-06-15",
+      "pr_auc": 0.8772187917214748,
+      "n_fraud": 72
+    },
+    {
+      "week": "2026-06-22",
+      "pr_auc": 0.8624629012414955,
+      "n_fraud": 58
+    },
+    {
+      "week": "2026-06-29",
+      "pr_auc": 0.5977220435409828,
+      "n_fraud": 48
+    },
+    {
+      "week": "2026-07-06",
+      "pr_auc": 0.6308895258638384,
+      "n_fraud": 69
+    },
+    {
+      "week": "2026-07-13",
+      "pr_auc": 0.6359993692892117,
+      "n_fraud": 35
+    },
+    {
+      "week": "2026-07-20",
+      "pr_auc": 0.5894481131857456,
+      "n_fraud": 46
+    },
+    {
+      "week": "2026-07-27",
+      "pr_auc": 0.7670695228567844,
+      "n_fraud": 71
+    },
+    {
+      "week": "2026-08-03",
+      "pr_auc": 0.6711822532899839,
+      "n_fraud": 74
+    },
+    {
+      "week": "2026-08-10",
+      "pr_auc": 0.6025188769891803,
+      "n_fraud": 64
+    },
+    {
+      "week": "2026-08-17",
+      "pr_auc": 0.6994325502990411,
+      "n_fraud": 56
+    },
+    {
+      "week": "2026-08-24",
+      "pr_auc": 0.63107872465195,
+      "n_fraud": 48
+    }
+  ],
+  "retrain_trigger_pr_auc": 0.7131373127487083,
+  "challenger_train_window": [
+    "2026-03-01 00:00:13",
+    "2026-07-24 23:59:24"
+  ],
+  "august_eval": {
+    "champion": {
+      "pr_auc": 0.6561003842582667,
+      "roc_auc": 0.9493596192539855,
+      "brier": 0.0035174108122633906,
+      "recall_at_p90": 0.45054945054945056,
+      "threshold": 0.05119272157968752,
+      "precision": 0.35543278084714547,
+      "recall": 0.706959706959707,
+      "f1": 0.4730392156862745,
+      "f1_macro": 0.7337266020492741,
+      "tp": 193,
+      "fp": 350,
+      "fn": 80,
+      "tn": 38274,
+      "flag_rate": 0.013959945497082037,
+      "fraud_amount_recall": 0.636231426121039,
+      "business_cost_inr": 503575.03,
+      "cost_no_model_inr": 1011151.2,
+      "cost_saving_vs_no_model_pct": 50.19785072697337
+    },
+    "challenger": {
+      "pr_auc": 0.7144000992125399,
+      "roc_auc": 0.9632550203179864,
+      "brier": 0.003103165608443386,
+      "recall_at_p90": 0.5677655677655677,
+      "threshold": 0.09643824183003266,
+      "precision": 0.48866498740554154,
+      "recall": 0.7106227106227107,
+      "f1": 0.5791044776119403,
+      "f1_macro": 0.7877240141288269,
+      "tp": 194,
+      "fp": 203,
+      "fn": 79,
+      "tn": 38421,
+      "flag_rate": 0.010206442656245983,
+      "fraud_amount_recall": 0.6499927903957391,
+      "business_cost_inr": 453160.21,
+      "cost_no_model_inr": 1011151.2,
+      "cost_saving_vs_no_model_pct": 55.18373414381548
+    }
+  },
+  "recall_by_type_august": {
+    "champion": {
+      "account_takeover": 0.4574468085106383,
+      "card_testing": 0.9523809523809523,
+      "skimming": 0.7142857142857143,
+      "stealth": 0.0
+    },
+    "challenger": {
+      "account_takeover": 0.48936170212765956,
+      "card_testing": 0.9523809523809523,
+      "skimming": 0.6666666666666666,
+      "stealth": 0.0
+    }
+  },
+  "promotion_gate": "challenger PR-AUC >= champion + 0.02 AND cost <= champion",
+  "promote_challenger": true
+}

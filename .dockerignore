@@ -1,0 +1,8 @@
+data/
+outputs/
+reports/
+docs/
+tests/
+.git/
+.venv/
+__pycache__/

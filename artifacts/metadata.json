@@ -1,0 +1,214 @@
+{
+  "model_name": "fraud-lgbm",
+  "model_version": "20261129.130219",
+  "trained_at_utc": "2026-11-29T13:02:19+00:00",
+  "algorithm": "LightGBM GBDT + cost-optimal decision threshold",
+  "hyperparameters": {
+    "weighting": "none (1.0)",
+    "scale_pos_weight": 1.0,
+    "num_leaves": 15,
+    "min_child_samples": 200,
+    "best_iter": 209
+  },
+  "training_window": [
+    "2026-01-01 00:05:51",
+    "2026-04-30 23:58:19"
+  ],
+  "validation_window": [
+    "2026-05-01 00:04:43",
+    "2026-05-31 23:58:04"
+  ],
+  "test_window": [
+    "2026-06-01 00:00:55",
+    "2026-06-30 23:59:51"
+  ],
+  "thresholds": {
+    "review": 0.05119272157968752,
+    "block": 0.20571061324316128
+  },
+  "fallback_rule_threshold": 0.39999999999999997,
+  "cost_model": {
+    "review_cost_inr": 250.0,
+    "missed_fraud_cost": "transaction amount"
+  },
+  "raw_input_contract": {
+    "categorical": [
+      "merchant_category",
+      "channel",
+      "device_type",
+      "country",
+      "home_country"
+    ],
+    "numeric": [
+      "amount",
+      "distance_from_home_km",
+      "account_age_days",
+      "cust_txn_count_1h",
+      "cust_txn_count_24h",
+      "cust_avg_amount_30d",
+      "secs_since_last_txn"
+    ],
+    "boolean": [
+      "card_present",
+      "is_new_device"
+    ],
+    "timestamp": "timestamp"
+  },
+  "training_numeric_ranges": {
+    "amount": [
+      10.08,
+      316401.49
+    ],
+    "distance_from_home_km": [
+      0.0633201522756395,
+      27202.024042584115
+    ],
+    "account_age_days": [
+      0.004140583198263889,
+      2617.4613838078085
+    ],
+    "cust_txn_count_1h": [
+      0.0,
+      5.0
+    ],
+    "cust_txn_count_24h": [
+      0.0,
+      7.0
+    ],
+    "cust_avg_amount_30d": [
+      30.24,
+      76619.24
+    ],
+    "secs_since_last_txn": [
+      0.013182645,
+      9353576.0
+    ]
+  },
+  "known_categories": {
+    "merchant_category": [
+      "atm_withdrawal",
+      "electronics",
+      "fuel",
+      "gaming",
+      "grocery",
+      "jewelry",
+      "online_retail",
+      "restaurants",
+      "travel",
+      "utilities"
+    ],
+    "channel": [
+      "atm",
+      "contactless",
+      "online",
+      "pos"
+    ],
+    "device_type": [
+      "atm_terminal",
+      "mobile_app",
+      "pos_terminal",
+      "web"
+    ],
+    "country": [
+      "AE",
+      "BR",
+      "DE",
+      "GB",
+      "IN",
+      "NG",
+      "RU",
+      "SG",
+      "US"
+    ],
+    "home_country": [
+      "AE",
+      "DE",
+      "GB",
+      "IN",
+      "SG",
+      "US"
+    ]
+  },
+  "model_features": [
+    "log_amount",
+    "amount_to_avg_ratio",
+    "log_distance",
+    "account_age_days",
+    "cust_txn_count_1h",
+    "cust_txn_count_24h",
+    "log_secs_since_last",
+    "hour_sin",
+    "hour_cos",
+    "is_night",
+    "is_weekend",
+    "is_foreign",
+    "card_present",
+    "is_new_device",
+    "missingindicator_amount_to_avg_ratio",
+    "missingindicator_log_distance",
+    "missingindicator_log_secs_since_last",
+    "merchant_category_atm_withdrawal",
+    "merchant_category_electronics",
+    "merchant_category_fuel",
+    "merchant_category_gaming",
+    "merchant_category_grocery",
+    "merchant_category_jewelry",
+    "merchant_category_online_retail",
+    "merchant_category_restaurants",
+    "merchant_category_travel",
+    "merchant_category_utilities",
+    "channel_atm",
+    "channel_contactless",
+    "channel_online",
+    "channel_pos",
+    "device_type_atm_terminal",
+    "device_type_mobile_app",
+    "device_type_pos_terminal",
+    "device_type_web",
+    "country_AE",
+    "country_BR",
+    "country_DE",
+    "country_GB",
+    "country_IN",
+    "country_NG",
+    "country_RU",
+    "country_SG",
+    "country_US"
+  ],
+  "test_metrics": {
+    "val_pr_auc": 0.8984564836005828,
+    "pr_auc": 0.8914216409358853,
+    "roc_auc": 0.9819627266062385,
+    "brier": 0.001629155369403988,
+    "recall_at_p90": 0.8125,
+    "threshold": 0.05119272157968752,
+    "precision": 0.6298342541436464,
+    "recall": 0.890625,
+    "f1": 0.7378640776699029,
+    "f1_macro": 0.8678507990132893,
+    "tp": 228,
+    "fp": 134,
+    "fn": 28,
+    "tn": 37376,
+    "flag_rate": 0.00958534131229148,
+    "fraud_amount_recall": 0.899065125965502,
+    "business_cost_inr": 195502.5,
+    "cost_no_model_inr": 1040299.51,
+    "cost_saving_vs_no_model_pct": 81.20709486828461,
+    "pr_auc_ci95": [
+      0.8575139126856416,
+      0.9222461093629084
+    ]
+  },
+  "runtime": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "pandas": "3.0.5"
+  },
+  "artifact_sha256": {
+    "preprocessor.joblib": "84550c8d6318baf0d6e06fed60df45f4f891c58f8e59fb690049f2ea8dd02add",
+    "model.joblib": "c545c6fc35c5701f656c8830817ae5797cf8c7c0e86938a3fec2764b14cdbb60",
+    "reference_profile.json": "24f083d16d9261ee8f0150d4cd710982cf62665a6ee1baf25d019e0b48d2db15"
+  }
+}

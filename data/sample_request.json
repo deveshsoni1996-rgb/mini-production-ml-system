@@ -1,0 +1,19 @@
+{
+  "transaction_id": "T00000000demo",
+  "customer_id": "C00042",
+  "timestamp": "2026-06-15T02:14:00+05:30",
+  "amount": 48999.0,
+  "merchant_category": "electronics",
+  "channel": "online",
+  "device_type": "web",
+  "country": "AE",
+  "home_country": "IN",
+  "card_present": false,
+  "is_new_device": true,
+  "distance_from_home_km": 2650.0,
+  "account_age_days": 41.5,
+  "cust_txn_count_1h": 3,
+  "cust_txn_count_24h": 4,
+  "cust_avg_amount_30d": 1850.0,
+  "secs_since_last_txn": 95.0
+}

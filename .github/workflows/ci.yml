@@ -1,0 +1,16 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit + integration tests (uses committed artifacts & samples)
+        run: python -m pytest -q
+      - name: Batch CLI smoke test
+        run: python -m serving.predict_batch --input data/sample_batch.csv --output outputs/scores.csv
