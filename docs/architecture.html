@@ -55,13 +55,13 @@
   <div class="box"><b>Pydantic contract</b><small>422 / 413 structured errors</small></div><div class="ar">→</div>
   <div class="box warn"><b>Circuit breaker</b><small>5 failures → open 30 s</small></div><div class="ar">→</div>
   <div class="split">
-    <div class="box key"><b>FraudScorer</b><small>closed: model path · p50 12.8 ms</small></div>
+    <div class="box key"><b>FraudScorer</b><small>closed: model path · p50 ≈ 13 ms</small></div>
     <div class="box warn"><b>Heuristic fallback</b><small>open: ALLOW / REVIEW only</small></div>
   </div><div class="ar">→</div>
   <div class="box"><b>Decision</b><small>ALLOW · REVIEW · BLOCK<br>+ warnings, version</small></div>
  </div>
  <div class="row" style="margin-top:8px">
-  <div class="box"><b>predict_batch.py</b><small>CSV/Parquet in · row-level validation · rejects file · chunked vectorized scoring · ~140k records/s</small></div>
+  <div class="box"><b>predict_batch.py</b><small>CSV/Parquet in · row-level validation · rejects file · chunked vectorized scoring · ~100k records/s</small></div>
  </div></div>
 
 <div class="vgap"><span>every prediction logged (JSONL)</span><span>labels arrive 30–45 days later</span></div>

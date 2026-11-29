@@ -6,7 +6,7 @@
 **Course:** ML Model Engineering — BITS Pilani WILP · **Assignment:** Design & Build a Mini Production ML System (Option B: Financial Transaction Fraud Detection)
 **Student:** Soni Devesh Pankajkumar · **ID:** 2025EM1100125
 
-📄 **Technical report (PDF):** [`docs/report/MLME_Assignment_2025EM1100125_Soni_Devesh_Pankajkumar.pdf`](docs/report/MLME_Assignment_2025EM1100125_Soni_Devesh_Pankajkumar.pdf)
+📄 **Technical report:** [PDF](docs/report/MLME_Assignment_2025EM1100125_Soni_Devesh_Pankajkumar.pdf) · [Word](docs/report/MLME_Assignment_2025EM1100125_Soni_Devesh_Pankajkumar.docx)
 
 An end-to-end, leak-free ML system that scores card transactions in real time. It covers seeded synthetic data with
 four fraud typologies, point-in-time features, an automated leakage audit, cost-sensitive LightGBM, a FastAPI service
@@ -26,9 +26,9 @@ with a champion/challenger retraining loop.
 
 | Serving (1 uvicorn worker, 2 vCPU) | p50 | p95 | p99 |
 |---|---|---|---|
-| `/predict` end-to-end HTTP (1,000 requests) | 13.9 ms | 18.7 ms | 20.3 ms |
-| Degraded mode (fallback rule) | 5.0 ms | 6.3 ms | 8.3 ms |
-| Batch CLI (vectorized) | ~132,000 records/s at 100k rows per call | | |
+| `/predict` end-to-end HTTP (1,000 requests) | 12.6 ms | 16.8 ms | 18.9 ms |
+| Degraded mode (fallback rule) | 5.5 ms | 6.5 ms | 7.1 ms |
+| Batch CLI (vectorized) | ~105,000 records/s at 100k rows per call | | |
 
 ## Quickstart
 
@@ -117,7 +117,7 @@ mini-production-ml-system/
 │   └── retrain_experiment.py     # weekly PR-AUC, champion/challenger
 ├── tests/                        # 38 tests: schemas, API, leakage, inference integrity
 ├── reports/                      # metrics / audit / benchmark / drift JSON + figures
-└── docs/                         # architecture.png, report/ (PDF + HTML source)
+└── docs/                         # architecture.png, report/ (PDF + Word)
 ```
 
 ## Key design decisions
