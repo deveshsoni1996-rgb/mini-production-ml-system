@@ -6,6 +6,8 @@
 **Course:** ML Model Engineering — BITS Pilani WILP · **Assignment:** Design & Build a Mini Production ML System (Option B: Financial Transaction Fraud Detection)
 **Student:** Soni Devesh Pankajkumar · **ID:** 2025EM1100125
 
+📄 **Technical report (PDF):** [`docs/report/MLME_Assignment_2025EM1100125_Soni_Devesh_Pankajkumar.pdf`](docs/report/MLME_Assignment_2025EM1100125_Soni_Devesh_Pankajkumar.pdf)
+
 An end-to-end, leak-free ML system that scores card transactions in real time. It covers seeded synthetic data with
 four fraud typologies, point-in-time features, an automated leakage audit, cost-sensitive LightGBM, a FastAPI service
 with Pydantic contracts and a circuit-breaker fallback, a batch CLI, latency profiling, and PSI/KS drift monitoring
@@ -115,7 +117,7 @@ mini-production-ml-system/
 │   └── retrain_experiment.py     # weekly PR-AUC, champion/challenger
 ├── tests/                        # 38 tests: schemas, API, leakage, inference integrity
 ├── reports/                      # metrics / audit / benchmark / drift JSON + figures
-└── docs/architecture.png
+└── docs/                         # architecture.png, report/ (PDF + HTML source)
 ```
 
 ## Key design decisions
