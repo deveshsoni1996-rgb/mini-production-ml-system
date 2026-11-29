@@ -3,10 +3,8 @@
 [![ci](https://github.com/deveshsoni1996-rgb/mini-production-ml-system/actions/workflows/ci.yml/badge.svg)](https://github.com/deveshsoni1996-rgb/mini-production-ml-system/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.13-blue) ![tests](https://img.shields.io/badge/tests-38%20passing-brightgreen)
 
-**Course:** ML Model Engineering — BITS Pilani WILP · **Assignment:** Design & Build a Mini Production ML System (Option B: Financial Transaction Fraud Detection)
+**Course:** ML Model Engineering — BITS Pilani · **Assignment:** Design & Build a Mini Production ML System (Option B: Financial Transaction Fraud Detection)
 **Student:** Soni Devesh Pankajkumar · **ID:** 2025EM1100125
-
-📄 **Technical report:** [PDF](docs/report/MLME_Assignment_2025EM1100125_Soni_Devesh_Pankajkumar.pdf) · [Word](docs/report/MLME_Assignment_2025EM1100125_Soni_Devesh_Pankajkumar.docx)
 
 An end-to-end, leak-free ML system that scores card transactions in real time. It covers seeded synthetic data with
 four fraud typologies, point-in-time features, an automated leakage audit, cost-sensitive LightGBM, a FastAPI service
